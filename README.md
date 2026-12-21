@@ -23,13 +23,9 @@ The pain points here are assumptions from a one day case study, not customer res
 One scenario runs through all three: an unexpected process inside a production container.
 
 ### 1. Queue
-![Queue](screens/1-queue.png)
-
 Alerts sorted by risk, where risk means severity, exposure, asset criticality and exploitability together. The reason for the order is shown on screen. Owner, age and SLA sit on every row, so an unassigned critical alert cannot hide.
 
 ### 2. Investigate
-![Investigate](screens/2-investigate.png)
-
 Evidence first, action later. A short timeline, a check for approved changes, blast radius and confidence. The screen answers one question: is this real, or expected behaviour?
 
 ### 3. Resolve
@@ -61,9 +57,7 @@ Measure outcomes, not clicks. Baseline first, then compare like with like.
 - **Safety:** role based access, permission checks for disruptive actions, timestamps on stale evidence, and a retry or escalation path when a fix fails.
 
 ## Files
-- `verified-alert-resolution-one-page.pdf` is the one page write-up.
-- `verified-alert-resolution-one-page.tex` is its LaTeX source.
-- `screens/` holds the three screen images.
+- `verified-alert-resolution-one-page.tex` is the one page write-up in LaTeX.
 
 ## Background
 This builds on my earlier work: Fieldnote, a cybersecurity investigation workspace; ShieldPay, an escrow system where nothing is released until conditions are verified, which is the same logic as the verification step here; and Samvaad, where I ran over 100 survey responses and designed over 30 Figma screens.
