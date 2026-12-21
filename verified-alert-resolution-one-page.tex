@@ -1,0 +1,73 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=17mm,top=14mm,bottom=13mm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\definecolor{ink}{HTML}{1B1B18}
+\definecolor{muted}{HTML}{6F6F68}
+\color{ink}
+\titleformat{\section}{\small\bfseries}{}{0pt}{\MakeUppercase}
+\titlespacing{\section}{0pt}{9pt}{3pt}
+\pagestyle{empty}
+
+\begin{document}
+
+{\LARGE\bfseries Verified Alert Resolution}\\[2pt]
+{\color{muted} Alert triage workflow \textperiodcentered{} Himanshu Sharma \textperiodcentered{} Product Management Trainee case study}\\[2pt]
+{\color{muted} Figma prototype (3 screens, clickable): \href{https://www.figma.com/design/KeVpeQ1pZhZDHtR4ZCW04A}{figma.com/design/KeVpeQ1pZhZDHtR4ZCW04A} \textperiodcentered{} All data is illustrative}
+
+\vspace{4pt}
+\hrule
+\vspace{2pt}
+
+\section{Problem}
+Security engineers get more alerts than they can investigate properly. Every alert asks three questions: which one first, is it real, and what fix is safe in production? Today the evidence, the owner and the fix live in different tools. Worse, an alert can be closed because someone marked a task done, not because the risk is gone.
+
+\section{User}
+A cloud security engineer who watches clusters, cloud accounts and workloads, works with DevOps, and answers for response times and audit records. In one line: \textit{when an alert fires, help me understand the risk, see the evidence, and fix it safely.}
+The pain points here are assumptions from a one day case study, not customer research. I would validate them in week one with five to eight engineer interviews and a baseline of resolution time and reopened findings.
+
+\section{The three screens}
+One scenario runs through all three: an unexpected process inside a production container.
+
+\begin{tabularx}{\textwidth}{@{}p{30mm}X@{}}
+\textbf{1. Queue} & Alerts sorted by risk, where risk means severity, exposure, asset criticality and exploitability together. The reason for the order is shown on screen. Owner, age and SLA sit on every row, so an unassigned critical alert cannot hide.\\
+\textbf{2. Investigate} & Evidence first, action later. A short timeline, a check for approved changes, blast radius and confidence. The screen answers one question: is this real, or expected behaviour?\\
+\textbf{3. Resolve} & The recommended fix, its effect on production, and who must approve it. Then the core idea of this project: \textbf{the alert cannot close until the system checks again and the fix is verified.} Requested, approved, executed and verified are four different states.\\
+\end{tabularx}
+
+\section{Decisions and prioritisation}
+Approval is the hard trade off. No approval risks production. Mandatory approval slows a real incident. So approval scales with impact: a reversible fix needs no approval, a disruptive fix needs a senior, and an active compromise has a break glass path where the engineer acts at once, the senior is notified immediately, and a review afterwards is mandatory.
+
+\textbf{Must have:} risk ranked queue with reasons, evidence timeline, asset context, recommended action with impact, owner and status, approval states, verification before closure, audit trail.
+\textbf{Should have:} related alerts, notes, ticket integration, false positive feedback.
+\textbf{Could have:} AI summaries, suggested queries.
+\textbf{Not now:} fully automatic remediation, a new detection engine, replacing the SIEM.
+The order is deliberate. Finish the loop from alert to verified fix first. Add intelligence after the loop works.
+
+\section{Success metrics}
+Measure outcomes, not clicks. Baseline first, then compare like with like.
+\begin{itemize}[leftmargin=12pt,itemsep=0pt,topsep=2pt]
+\item Time to triage: alert available to first assessment. Should fall.
+\item Time to resolve: alert created to \textbf{verified} resolution. Should fall.
+\item Reopened findings: closed alerts that come back. Should fall. This stops the team gaming faster closure.
+\item Remediation success and SLA compliance. Should rise, with failed fixes counted openly.
+\end{itemize}
+
+\section{Development action items}
+\textbf{Backend:} alert and asset APIs, a clear state machine for requested, approved, executed, verified and closed, assignment, remediation calls that cannot run twice by accident, approval and break glass records, protected audit history.
+\textbf{Frontend:} filterable queue, risk factors, timeline, impact confirmation, verification states, and honest loading, empty, error and no permission states.
+\textbf{Safety:} role based access, permission checks for disruptive actions, timestamps on stale evidence, and a retry or escalation path when a fix fails.
+
+\vspace{4pt}
+\hrule
+\vspace{4pt}
+This builds on my earlier work: Fieldnote, a cybersecurity investigation workspace; ShieldPay, an escrow system where nothing is released until conditions are verified, which is the same logic as the verification step here; and Samvaad, where I ran over 100 survey responses and designed over 30 Figma screens.
+
+\end{document}
